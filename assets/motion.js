@@ -289,6 +289,7 @@
 
     /* ---------- blocks rise in as they enter ---------- */
     gsap.utils.toArray('.kicker, .lead, .stats > div, .xp h3, .certs, .earlier, details.more, #contact .mail, .c-actions, .c-now, .c-card, .sk h3').forEach(function (el) {
+      if (el.closest('#scene')) return;      /* the "How I work" line stays still */
       gsap.from(el, { y: 50, opacity: 0, duration: 1.2, ease: EXPO, scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
     });
     ScrollTrigger.batch('details.case', {

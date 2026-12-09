@@ -254,3 +254,23 @@ window.layoutScene=(function(){
   lay();window.addEventListener('resize',lay);
   return lay;
 })();
+
+/* v16: skill pills hug their text. A pill whose text wraps would otherwise stretch to the whole column;
+   here it is narrowed to its widest line (lines are balanced first, so two-line pills stay compact). */
+(function(){
+  var pills=[].slice.call(document.querySelectorAll('.sk li'));if(!pills.length)return;
+  function hug(){
+    pills.forEach(function(li){li.style.width=''});
+    pills.forEach(function(li){
+      var r=document.createRange();r.selectNodeContents(li);
+      var rs=[].slice.call(r.getClientRects());if(rs.length<2)return;
+      var tops={};rs.forEach(function(x){var k=Math.round(x.top);tops[k]=1});if(Object.keys(tops).length<2)return;
+      var L=Math.min.apply(null,rs.map(function(x){return x.left})),R=Math.max.apply(null,rs.map(function(x){return x.right}));
+      var cs=getComputedStyle(li),extra=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)+parseFloat(cs.borderLeftWidth)+parseFloat(cs.borderRightWidth);
+      li.style.width=Math.ceil(R-L+extra+1)+'px';
+    });
+  }
+  var t;function later(){clearTimeout(t);t=setTimeout(hug,60)}
+  hug();window.addEventListener('resize',later);window.addEventListener('fontsready',hug);
+  new MutationObserver(later).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
