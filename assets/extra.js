@@ -23,7 +23,7 @@ function scramble(el,dur){
   })(t0);
 }
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){scramble(e.target);io.unobserve(e.target)}})},{rootMargin:'0px 0px -15% 0px'});
-document.querySelectorAll('.kicker').forEach(function(k){io.observe(k)});
+document.querySelectorAll('.kicker').forEach(function(k){if(!k.closest('#scene'))io.observe(k)});
 /* the menu items and the contact cards decode again on hover */
 if(FINE)document.querySelectorAll('nav.mnav a span, .c-card b').forEach(function(s){
   s.parentElement.addEventListener('pointerenter',function(){scramble(s,520)});
