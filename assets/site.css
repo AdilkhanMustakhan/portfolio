@@ -69,14 +69,25 @@ body.menu #menu nav a:nth-child(2) span{transition-delay:.06s}body.menu #menu na
 #menu .mfoot{display:flex;gap:8px;flex-wrap:wrap;margin-top:6vh;opacity:0;transition:opacity .5s .3s}
 body.menu #menu .mfoot{opacity:1}
 
-/* ---------- preloader ---------- */
-#pre{position:fixed;inset:0;z-index:60;background:var(--bg);display:none;pointer-events:none}
+/* ---------- preloader: a parcel travels data → logistics → design, lands in the eye, the eye opens into the site ---------- */
+#pre{position:fixed;inset:0;z-index:60;background:var(--ink);color:var(--bg);display:none;pointer-events:none;--r:0px;
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 1px));mask-image:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 1px))}
 html.pre #pre{display:block}
-#pre .ln{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--ink);transform:scaleX(0)}
-#pre svg{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;overflow:visible}
-#pre circle.o{fill:var(--bg);stroke:var(--ink);stroke-width:1}
-#pre circle.d{fill:var(--ink)}
-#pre .num{position:absolute;right:var(--gut);bottom:28px;font-family:var(--display);font-size:13px;color:var(--mute)}
+#pre .p-top{position:absolute;top:28px;left:var(--gut);right:var(--gut);display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:600;color:var(--bg)}
+#pre .p-top span+span{opacity:.55}
+#pre .p-track{position:absolute;left:0;right:0;top:50%;height:0}
+#pre .ln{position:absolute;left:0;right:0;top:0;height:1px;background:var(--bg);transform:scaleX(0);transform-origin:0 50%}
+#pre .st{position:absolute;top:-4px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;border:1px solid var(--bg);background:var(--ink);transform:scale(0)}
+#pre .s1{left:18%}#pre .s2{left:50%}#pre .s3{left:82%}
+#pre .word{position:absolute;left:18%;bottom:24px;width:0;height:44px}
+#pre .word b{display:block;height:44px;line-height:42px;padding:0 20px;border:1px solid var(--bg);border-radius:99px;font-family:var(--display);font-weight:700;font-size:clamp(14px,1.25vw,19px);text-transform:lowercase;white-space:nowrap;text-align:center;position:absolute;left:0;top:0;translate:-50% 0;opacity:0}
+#pre .eye{position:absolute;left:50%;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;overflow:visible;transform:scale(0)}
+#pre .eye .o{fill:var(--ink);stroke:var(--bg);stroke-width:1}
+#pre .dot{position:absolute;left:0;top:-8px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--bg);transform:scale(0)}
+#pre .p-bot{position:absolute;left:var(--gut);right:var(--gut);bottom:22px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+#pre .num{font-family:var(--display);font-weight:800;font-size:clamp(64px,15vw,200px);line-height:.8;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--bg)}
+#pre .cap{font-size:13px;font-weight:600;color:var(--bg);opacity:.55;padding-bottom:6px;text-align:right}
+@media(max-width:760px){#pre .word{bottom:20px;height:34px}#pre .word b{height:34px;line-height:32px;font-size:14px;padding:0 13px}#pre .eye{width:76px;height:76px;margin:-38px 0 0 -38px}#pre .s1{left:16%}#pre .s3{left:84%}#pre .p-top{top:22px;font-size:12px}}
 
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:max(100vh,420px);min-height:max(100svh,420px);display:flex;overflow:hidden}
@@ -498,3 +509,11 @@ body.menu #route{opacity:0;pointer-events:none}
 
 /* v16: two-line skill pills: balanced lines, a softer radius */
 .sk li{text-wrap:balance;max-width:100%}
+
+/* v17: phones — the roles read as one quiet line instead of four more pills */
+@media(max-width:760px){
+  .h-meta{gap:12px}
+  .h-meta .roles{gap:0;font-size:13px;color:var(--ink2);width:100%}
+  .h-meta .roles span{border:0;padding:0;font-weight:600}
+  .h-meta .roles span+span:before{content:"·";margin:0 7px;color:var(--mute)}
+}

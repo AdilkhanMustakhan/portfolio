@@ -123,7 +123,7 @@ document.querySelectorAll('details.case,details.more').forEach(function(d){
 (function(){
   var bar=$('prog'),b=$('totop'),pr=b.querySelector('.pr'),L=2*Math.PI*22,tick=0;
   function u(){tick=0;var h=document.scrollingElement||document.documentElement,m=h.scrollHeight-h.clientHeight,y=window.scrollY||h.scrollTop,p=m>0?Math.min(1,y/m):0;
-    bar.style.transform='scaleX('+p+')';pr.style.strokeDashoffset=(L*(1-p)).toFixed(1);b.classList.toggle('on',y>innerHeight*.6)}
+    bar.style.transform='scaleX('+p+')';pr.style.strokeDashoffset=(L*(1-p)).toFixed(1);b.classList.toggle('on',innerWidth>760?y>innerHeight*.6:y>m-innerHeight*1.6)}   /* phones: only near the end, so it never covers content */
   document.addEventListener('scroll',function(){if(!tick){tick=1;requestAnimationFrame(u)}},{passive:true,capture:true});window.addEventListener('resize',u);u();
   b.addEventListener('click',function(){window.goTo(0);b.blur()});
 })();

@@ -57,23 +57,48 @@
     if (html.classList.contains('pre')) {
       lenis && lenis.stop();
       window.scrollTo(0, 0);
-      var pre = document.getElementById('pre'), num = pre.querySelector('.num'), cnt = { v: 0 };
-      gsap.set(pre.querySelectorAll('circle'), { scale: 0, transformOrigin: '50% 50%' });
-      gsap.timeline({
+      var pre = document.getElementById('pre'), P = function (q) { return pre.querySelector(q); };
+      var num = P('.num'), cnt = { v: 0 }, dot = P('.dot'), word = P('.word'), eye = P('.eye');
+      var W = [P('.w1'), P('.w2'), P('.w3')], X = innerWidth <= 760 ? ['16%', '50%', '84%'] : ['18%', '50%', '82%'];
+      var loaded = document.readyState === 'complete', waiting = false;
+      gsap.set(dot, { left: X[0] }); gsap.set(word, { left: X[0] });
+      function wordIn(tl, i, at) { tl.fromTo(W[i], { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'back.out(2)' }, at); }
+      function wordOut(tl, i, at) { tl.to(W[i], { y: -14, opacity: 0, duration: 0.22, ease: 'power2.in' }, at); }
+      var tl = gsap.timeline({
         onComplete: function () {
           html.classList.remove('pre');
           try { sessionStorage.setItem('pre', '1'); } catch (e) {}
           lenis && lenis.start();
         }
-      })
-        .to(pre.querySelector('.ln'), { scaleX: 1, duration: 0.9, ease: 'expo.inOut' })
-        .to(pre.querySelector('.o'), { scale: 1, duration: 0.7, ease: 'back.out(1.6)' }, 0.55)
-        .to(pre.querySelector('.d'), { scale: 1, duration: 0.5, ease: 'back.out(2)' }, 0.8)
-        .to(cnt, { v: 100, duration: 1.2, ease: 'power2.inOut', onUpdate: function () { num.textContent = Math.round(cnt.v); } }, 0)
-        .to(pre.querySelector('.d'), { x: 30, duration: 0.35, ease: 'power2.inOut', yoyo: true, repeat: 1 }, 1.25)
-        .to(pre.querySelectorAll('svg, .ln, .num'), { opacity: 0, duration: 0.3 }, 1.9)
-        .to(pre, { clipPath: 'inset(0 0 100% 0)', duration: 1, ease: 'expo.inOut' }, 1.95)
-        .add(intro(), 2.25);
+      });
+      tl.to(cnt, { v: 100, duration: 2.55, ease: 'power1.inOut', onUpdate: function () { num.textContent = String(Math.round(cnt.v)).padStart(3, '0'); } }, 0)
+        .to(P('.ln'), { scaleX: 1, duration: 0.7, ease: 'expo.inOut' }, 0)
+        .to(pre.querySelectorAll('.st'), { scale: 1, duration: 0.35, stagger: 0.08, ease: 'back.out(2.5)' }, 0.4)
+        .to(dot, { scale: 1, duration: 0.3, ease: 'back.out(2.5)' }, 0.62);
+      wordIn(tl, 0, 0.7);
+      /* data → logistics */
+      wordOut(tl, 0, 1.05);
+      tl.to([dot, word], { left: X[1], duration: 0.45, ease: 'power3.inOut' }, 1.05);
+      wordIn(tl, 1, 1.45);
+      /* logistics → design */
+      wordOut(tl, 1, 1.8);
+      tl.to([dot, word], { left: X[2], duration: 0.45, ease: 'power3.inOut' }, 1.8);
+      wordIn(tl, 2, 2.2);
+      /* the parcel comes back to the centre and lands in the eye */
+      wordOut(tl, 2, 2.55);
+      tl.to(pre.querySelectorAll('.st'), { scale: 0, duration: 0.25, ease: 'power2.in' }, 2.55)
+        .to(eye, { scale: 1, duration: 0.45, ease: 'back.out(1.7)' }, 2.6)
+        .to(dot, { left: '50%', duration: 0.45, ease: 'power3.inOut' }, 2.6)
+        .addLabel('land', 3.05)
+        .call(function () { if (!loaded) { waiting = true; tl.pause(); } }, null, 'land')
+        /* blink, then the eye opens into the site */
+        .to(eye, { scaleY: 0.06, duration: 0.11, ease: 'power2.in', yoyo: true, repeat: 1 }, 'land')
+        .to(dot, { scaleY: 0.1, duration: 0.11, ease: 'power2.in', yoyo: true, repeat: 1 }, 'land')
+        .to(pre.querySelectorAll('.p-top, .p-bot, .ln, .dot, .eye'), { opacity: 0, duration: 0.3 }, 'land+=0.3')
+        .to(pre, { '--r': function () { return Math.hypot(innerWidth, innerHeight) * 0.6 + 'px'; }, duration: 0.95, ease: 'expo.in' }, 'land+=0.25')
+        .add(intro(), 'land+=0.4');
+      window.addEventListener('load', function () { loaded = true; if (waiting) { waiting = false; tl.resume(); } });
+      setTimeout(function () { loaded = true; if (waiting) { waiting = false; tl.resume(); } }, 6000);   /* never hang on a slow image */
     } else {
       intro(0.1);
     }
@@ -82,9 +107,16 @@
     (function () {
       var hero = document.querySelector('.hero');
       gsap.set(giantChars, { transformOrigin: '50% 100%' });
-      gsap.to(giantChars, {
-        y: function (i) { var h = document.getElementById('giant').offsetHeight; return -h * (0.55 + ((i * 47) % 5) * 0.14); }, ease: 'none',
-        scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true }
+      var mm = gsap.matchMedia();
+      mm.add('(min-width: 761px)', function () {
+        gsap.to(giantChars, {
+          y: function (i) { var h = document.getElementById('giant').offsetHeight; return -h * (0.55 + ((i * 47) % 5) * 0.14); }, ease: 'none',
+          scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true }
+        });
+      });
+      /* phones: the word just sinks and fades, it never slides under the header */
+      mm.add('(max-width: 760px)', function () {
+        gsap.to('#giant', { yPercent: 35, opacity: 0, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: '45% top', scrub: true } });
       });
       gsap.to('#globe', { y: -90, scale: 0.86, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
       /* the name line and the pills leave before they can slide under the header */
@@ -141,8 +173,9 @@
        33–48% once fully lit, it slides up and disappears under the line (the eye watches it go)
        50–66% the pupil grows into a circle that becomes the next chapter · last screen: that chapter slides over */
     var mfLook = 0;
+    var MFPIN = function () { return innerWidth <= 760 ? 215 : 300; };   /* phones: no empty screen after the circle fills */
     function mfUpdate(st) {
-      var p = st.progress, cs = mf.querySelectorAll('.c');
+      var p = Math.min(1, st.progress * MFPIN() / 300), cs = mf.querySelectorAll('.c');
       if (cs.length !== charTops.length) measureMf();
       light(cs, clamp01(p / 0.3));
       var ex = ease2(clamp01((p - 0.33) / 0.15)), y0 = Math.max(clear, (maskH - textH) / 2), y = y0 - ex * (y0 + textH + 16);
@@ -153,7 +186,7 @@
       pupil.style.opacity = cp > 0.02 ? 0 : 1;
     }
     var mfST = ScrollTrigger.create({
-      trigger: mfStage, start: 'top top', end: '+=300%', pin: true, anticipatePin: 1, refreshPriority: 10,
+      trigger: mfStage, start: 'top top', end: function () { return '+=' + (innerHeight * MFPIN() / 100); }, pin: true, anticipatePin: 1, refreshPriority: 10,
       onUpdate: mfUpdate, onRefresh: function (st) { measureMf(); mfUpdate(st); }
     });
     scrubs.push({ st: mfST, update: function (st) { measureMf(); mfUpdate(st); } });
