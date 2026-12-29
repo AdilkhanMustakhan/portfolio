@@ -148,8 +148,11 @@ document.querySelectorAll('details.case,details.more').forEach(function(d){
     var mob=innerWidth<=760,gap=mob?18:28,
       /* desktop: the globe sits on the right, beside the name line, from under the header down to the role pills */
       top=mob?htop.offsetTop+htop.offsetHeight+gap:Math.max(16,htop.offsetTop-12),avail=meta.offsetTop-top-gap;
-    var w=Math.floor(Math.min(avail,mob?innerWidth*.86:Math.min(innerWidth*.4,560)));
-    var ww=Math.min(Math.round(w*1.4),mob?innerWidth:innerWidth*.58);cv.style.display=w<170?'none':'';cv.style.top=top+'px';cv.style.width=ww+'px';cv.style.height=w+'px';W=Math.max(w,1);WW=ww;cv.width=Math.round(ww*dpr);cv.height=Math.round(W*dpr)}
+    var w=Math.floor(Math.min(avail,mob?innerWidth:Math.min(innerWidth*.4,560)));
+    var ww=Math.min(Math.round(w*1.4),mob?innerWidth:innerWidth*.58);
+    /* phones: a big quiet globe behind the text, running off the right edge */
+    if(mob){var hh=cv.parentNode.offsetHeight||innerHeight;w=ww=Math.round(Math.min(innerWidth*1.45,hh*.78));top=Math.round(hh*.2);cv.style.right=Math.round(-w*.17)+'px'}else cv.style.right='';
+    cv.style.display=w<170?'none':'';cv.style.top=top+'px';cv.style.width=ww+'px';cv.style.height=w+'px';W=Math.max(w,1);WW=ww;cv.width=Math.round(ww*dpr);cv.height=Math.round(W*dpr)}
   function rot(p){var cy=Math.cos(yaw),sy=Math.sin(yaw),x=p[0]*cy+p[2]*sy,z=-p[0]*sy+p[2]*cy,cp=Math.cos(pitch),sp=Math.sin(pitch),y=p[1]*cp-z*sp;z=p[1]*sp+z*cp;return[x,y,z]}
   function ease(x){x=Math.min(1,Math.max(0,x));return 1-Math.pow(1-x,3)}
   function draw(now){

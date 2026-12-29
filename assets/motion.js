@@ -107,16 +107,9 @@
     (function () {
       var hero = document.querySelector('.hero');
       gsap.set(giantChars, { transformOrigin: '50% 100%' });
-      var mm = gsap.matchMedia();
-      mm.add('(min-width: 761px)', function () {
-        gsap.to(giantChars, {
-          y: function (i) { var h = document.getElementById('giant').offsetHeight; return -h * (0.55 + ((i * 47) % 5) * 0.14); }, ease: 'none',
-          scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true }
-        });
-      });
-      /* phones: the word just sinks and fades, it never slides under the header */
-      mm.add('(max-width: 760px)', function () {
-        gsap.to('#giant', { yPercent: 35, opacity: 0, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: '45% top', scrub: true } });
+      gsap.to(giantChars, {
+        y: function (i) { var h = document.getElementById('giant').offsetHeight; return -h * (0.55 + ((i * 47) % 5) * 0.14); }, ease: 'none',
+        scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true }
       });
       gsap.to('#globe', { y: -90, scale: 0.86, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
       /* the name line and the pills leave before they can slide under the header */
@@ -173,7 +166,7 @@
        33–48% once fully lit, it slides up and disappears under the line (the eye watches it go)
        50–66% the pupil grows into a circle that becomes the next chapter · last screen: that chapter slides over */
     var mfLook = 0;
-    var MFPIN = function () { return innerWidth <= 760 ? 215 : 300; };   /* phones: no empty screen after the circle fills */
+    var MFPIN = function () { return 300; };
     function mfUpdate(st) {
       var p = Math.min(1, st.progress * MFPIN() / 300), cs = mf.querySelectorAll('.c');
       if (cs.length !== charTops.length) measureMf();

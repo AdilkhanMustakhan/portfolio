@@ -510,10 +510,14 @@ body.menu #route{opacity:0;pointer-events:none}
 /* v16: two-line skill pills: balanced lines, a softer radius */
 .sk li{text-wrap:balance;max-width:100%}
 
-/* v17: phones — the roles read as one quiet line instead of four more pills */
+/* v19: phones — variant B: name and roles on top, a big faint globe as the background, one button, the word */
+.h-role{display:none}
 @media(max-width:760px){
-  .h-meta{gap:12px}
-  .h-meta .roles{gap:0;font-size:13px;color:var(--ink2);width:100%}
-  .h-meta .roles span{border:0;padding:0;font-weight:600}
-  .h-meta .roles span+span:before{content:"·";margin:0 7px;color:var(--mute)}
+  .h-role{display:block;margin-top:6px;font-size:13px;font-weight:600;color:var(--ink2)}
+  .h-meta .roles,.h-links .pill:not(.hbtn){display:none}
+  .h-meta{margin-bottom:14px}
+  #globe{translate:none}
+  #globe.on{opacity:.5}
+  .h-top,.h-bottom{position:relative;z-index:2}
 }
+.h-by>b{display:block}
