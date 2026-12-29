@@ -5,15 +5,16 @@ var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
 
 /* ---------- language ---------- */
-function setLang(l){
+function setLang(l,pick){
   document.documentElement.lang=l;
   document.querySelectorAll("[data-en]").forEach(function(e){e.innerHTML=e.getAttribute("data-"+l)});
   document.querySelectorAll(".lang button").forEach(function(b){b.classList.toggle("on",b.dataset.l===l)});
-  try{localStorage.setItem("lang",l)}catch(_){}
+  if(pick)try{localStorage.setItem("langPick",l)}catch(_){}   /* remembered only when the visitor chooses it */
   window.dispatchEvent(new CustomEvent('langchange',{detail:l}));
 }
-document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
-(function(){var s="en";try{s=localStorage.getItem("lang")||((navigator.language||"").slice(0,2)==="ru"?"ru":"en")}catch(_){}setLang(s)})();
+document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){setLang(b.dataset.l,true)}});
+/* English by default for everyone; Russian only after the visitor presses RU */
+(function(){var s="en";try{s=localStorage.getItem("langPick")||"en"}catch(_){}setLang(s)})();
 
 /* ---------- giant word fits the width ---------- */
 function fit(){var g=$('giant');if(!g)return;var w=g.parentNode.clientWidth;g.style.fontSize='100px';var k=w/g.getBoundingClientRect().width*100*.995;g.style.fontSize=k+'px'}
